@@ -1,0 +1,18 @@
+# Wybieramy lekką bazę Pythona
+FROM python:3.11-slim
+
+# Ustawiamy katalog roboczy
+WORKDIR /app
+
+# Instalujemy zależności (zakładam, że masz plik requirements.txt)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Kopiujemy resztę plików aplikacji
+COPY . .
+
+# Streamlit domyślnie działa na 8501
+EXPOSE 8501
+
+# Flagi są kluczowe, aby Streamlit działał poprawnie w Dockerze
+ENTRYPOINT ["streamlit", "run", "app.py", "--server.port=8501", "--server.address=0.0.0.0"]
